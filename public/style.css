@@ -41,7 +41,7 @@ main{position:relative;z-index:5;max-width:1280px;margin:0 auto;padding:0 5vw 80
 
 /* ---- Upload ---- */
 #view-upload{text-align:center;padding-top:2vh}
-h1{font-size:clamp(46px,8.5vw,112px);line-height:1;font-weight:900;letter-spacing:-.03em}
+h1{margin-bottom:44px;font-size:clamp(46px,8.5vw,112px);line-height:1;font-weight:900;letter-spacing:-.03em}
 h1 span:first-child{text-shadow:0 0 60px rgba(122,92,255,.7)}
 .sub{margin:22px 0 38px;color:var(--mut);font-size:clamp(14px,1.6vw,19px);letter-spacing:.12em}
 .drop{position:relative;display:block;max-width:760px;margin:0 auto;padding:3px;border-radius:30px;cursor:pointer;transition:transform .3s}
