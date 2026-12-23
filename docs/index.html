@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMA Shorts Studio｜節目長片 → 直式短影音</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grid-floor"></div>
+
+<header>
+  <div class="logo"><span class="logo-mark">▶</span><b>SHORTS</b><em>STUDIO</em></div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <!-- 1. 上傳 -->
+  <section id="view-upload" class="view show">
+    <h1><span>長片進去</span><br><span class="grad">爆款出來</span></h1>
+    <p class="sub">丟進完整節目 · AI 找亮點 · 自動剪成 9:16 · 你只負責把關</p>
+
+    <label id="drop" class="drop">
+      <input type="file" id="file" accept="video/*,.mkv,.mov,.mp4,.avi,.webm" hidden>
+      <div class="drop-ring"></div>
+      <div class="drop-inner">
+        <div class="drop-icon">
+          <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 44V12M20 24l12-12 12 12"/><path d="M10 40v10a4 4 0 004 4h36a4 4 0 004-4V40"/></svg>
+        </div>
+        <div class="drop-title" id="drop-title">把節目影片拖到這裡</div>
+        <div class="drop-hint" id="drop-hint">或點擊選擇檔案 · 支援 MP4 / MOV / MKV · 請只放可使用的節目</div>
+      </div>
+    </label>
+
+    <div class="opts">
+      <div class="opt"><label>亮點數量</label><div class="stepper"><button data-d="-1" data-t="count">−</button><b id="count">4</b><button data-d="1" data-t="count">＋</button></div></div>
+      <div class="opt"><label>每支長度</label><div class="stepper"><button data-d="-5" data-t="minLen">−</button><b><span id="minLen">30</span>–<span id="maxLen">60</span> 秒</b><button data-d="5" data-t="minLen">＋</button></div></div>
+      <div class="opt"><label>直式處理</label>
+        <div class="seg" id="modeSeg"><button class="on" data-v="crop">智慧裁切</button><button data-v="blur">模糊填滿</button></div></div>
+      <div class="opt"><label>輸出畫質</label>
+        <div class="seg" id="resSeg"><button class="on" data-v="720">720p 快</button><button data-v="1080">1080p 細</button></div></div>
+    </div>
+    <button id="go" class="go" disabled><span>開始剪輯</span><i></i></button>
+    <p class="rules">🔒 影片只在你的瀏覽器裡處理，不會上傳 · 只剪不生成 · 不自動上架 · 每支都要檢核簽名才能下載</p>
+  </section>
+
+  <!-- 2. 處理中 -->
+  <section id="view-work" class="view">
+    <div class="work-head"><h2 id="work-title">處理中…</h2><div class="muted" id="work-file"></div></div>
+    <div class="stepper-row" id="steps"></div>
+    <div class="wave-wrap"><canvas id="wave"></canvas><div class="scan"></div></div>
+    <div class="console" id="console"></div>
+  </section>
+
+  <!-- 3. 成果 -->
+  <section id="view-results" class="view">
+    <div class="work-head">
+      <div><h2>成片出爐 <span class="grad" id="res-count"></span></h2><div class="muted" id="res-sub"></div></div>
+      <div style="display:flex;gap:10px"><button class="ghost" id="dlog">⬇ 檢核紀錄</button><button class="ghost" id="again">＋ 剪另一支</button></div>
+    </div>
+    <div class="wave-wrap small"><canvas id="wave2"></canvas></div>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<!-- 檢核抽屜 -->
+<div class="drawer" id="drawer">
+  <div class="drawer-bg" id="drawer-bg"></div>
+  <aside>
+    <button class="x" id="dx">✕</button>
+    <div class="dr-grid">
+      <div class="dr-left">
+        <div class="tabs"><button class="on" data-tab="out">成片</button><button data-tab="src">原片＋調整</button></div>
+        <div class="stage" id="stage-out"><div class="phone big"><video id="dv-out" controls playsinline loop></video></div></div>
+        <div class="stage hide" id="stage-src">
+          <div class="srcbox" id="srcbox"><video id="dv-src" controls playsinline></video><div class="crop-ov" id="cropov"></div></div>
+          <div class="hint">拖曳亮框或用下方滑桿，決定直式要保留橫式畫面的哪個位置</div>
+        </div>
+      </div>
+      <div class="dr-right">
+        <h3 id="d-title"></h3>
+        <div class="why" id="d-why"></div>
+        <div class="risk" id="d-risk"></div>
+        <div class="qa" id="d-qa"></div>
+
+        <h4>剪接片段 <small>（可微調後重新輸出）</small></h4>
+        <div id="d-segs"></div>
+        <button class="mini" id="addseg">＋ 加一段</button>
+        <div class="row"><label>畫面焦點</label><input type="range" id="focus" min="0" max="100"><b id="focusv">50%</b></div>
+        <div class="row"><label>直式處理</label><div class="seg" id="dmode"><button data-v="crop">智慧裁切</button><button data-v="blur">模糊填滿</button></div></div>
+        <button class="go small" id="rerender"><span>重新輸出</span><i></i></button>
+
+        <h4>上架前檢核表 <small>（對照原片）</small></h4>
+        <div id="d-checks"></div>
+        <div class="row"><label>檢核人</label><input type="text" id="reviewer" placeholder="簽名"></div>
+        <div class="acts">
+          <button class="rej" id="reject">退回修改</button>
+          <button class="ok" id="approve" disabled>✓ 放行</button>
+        </div>
+        <a class="dl" id="dl" style="display:none">⬇ 下載成片</a>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
